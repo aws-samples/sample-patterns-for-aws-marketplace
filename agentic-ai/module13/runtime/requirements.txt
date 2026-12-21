@@ -1,0 +1,6 @@
+# Resolved together on 2026-11-25 (aws-opentelemetry-distro pins the OpenTelemetry API and SDK).
+boto3==1.43.108
+strands-agents==1.67.0
+aws-opentelemetry-distro==0.24.0
+opentelemetry-api==1.45.2
+opentelemetry-sdk==1.45.2

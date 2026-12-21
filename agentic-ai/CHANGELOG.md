@@ -3,6 +3,25 @@
 Changes to the AI Agent Learning Series code sample, grouped by the module
 release that shipped them.
 
+## Module 13 added
+
+Module 13 (`module13/`, `demos/module13_demo.py`, `tests/test_module13_*`) follows one support task on AgentCore
+Runtime while its cost per resolved task falls: per-task EMF unit metrics, a cache-friendly harness, triage and
+how-to answers routed to a small model on Baseten through a native AgentCore Gateway rule that an evaluation
+admitted, a triage model fine-tuned on Modal and served by Bedrock Custom Model Import, a CloudWatch Omni
+release gate, AI cost budgets and a TaskBudget circuit breaker. An optional feed (off by default) exports the
+per-task telemetry for a FinOps platform such as Finout. It runs fully offline against deterministic stand-ins;
+see `module13/README.md`.
+
+Edits outside `module13/`, and why each was needed:
+
+- `README.md`: the Module 13 row in the module table, the "without AWS credentials" row, the environment family,
+  the quick start and the capability row.
+- `tests/conftest.py`: an autouse `isolate_module13` fixture for `test_module13*` tests. It clears `M13_*`
+  variables, sets dummy AWS credentials and config files, sends routing state to a temporary directory and empties
+  the stand-in prompt cache, so an offline Module 13 test can never reach an account or share state.
+- `.env.example`: one line pointing to the Module 13 stack configuration (Module 13 reads no `.env`).
+
 ## Module 11 added
 
 Module 11 (`module11/`, `demos/module11_demo.py`, `tests/test_module11_*`) releases Module 10's DevOps

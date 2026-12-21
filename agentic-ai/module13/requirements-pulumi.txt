@@ -1,0 +1,4 @@
+# Pulumi environment for module13/infrastructure/pulumi.
+pulumi==3.263.0
+pulumi-aws==7.46.0
+pulumiverse-time==0.1.1

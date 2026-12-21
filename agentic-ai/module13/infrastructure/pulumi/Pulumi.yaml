@@ -1,0 +1,7 @@
+name: module13-optimization-scaling
+description: Module 13 optimization and scaling demo (AgentCore Runtime and Gateway, Baseten target, Finout feed)
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: ../../../.venvs/module13

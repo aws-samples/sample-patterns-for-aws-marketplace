@@ -1,0 +1,142 @@
+{
+ "_comment": "Each harness is a versioned bundle of prompts, tool settings, model settings and routing. A run names one harness; every per-task record carries its version so releases compare side by side.",
+ "frontier_model": "us.anthropic.claude-sonnet-5-5",
+ "global_model": "global.anthropic.claude-sonnet-5-5",
+ "harnesses": {
+  "v1-baseline": {
+   "version": "2026.11.1",
+   "label": "v1 baseline",
+   "description": "The launch harness. Caching is switched on, but the system prompt starts with a clock that changes on every model call and the tool list is built in no fixed order, so nothing is ever read back. Tool results are returned raw and maxTokens is the model maximum.",
+   "investigator": {
+    "system_prompt": "investigator.md",
+    "volatile_clock_in_system_prompt": true,
+    "cache": {
+     "tools_ttl": null,
+     "system_prompt_ttl": "5m",
+     "ttl": "5m"
+    },
+    "max_tokens": 32000,
+    "tool_result_ceiling_tokens": null,
+    "shape_log_results": false,
+    "sorted_tools": false
+   },
+   "triage": {
+    "route": "bedrock",
+    "max_tokens": 1024
+   },
+   "howto": {
+    "route": "investigator"
+   }
+  },
+  "v2-cached": {
+   "version": "2026.11.2",
+   "label": "v2 fewer tokens + caching",
+   "description": "Stable prefix: the clock moves into the user message, tools are sorted, checkpoints sit after the tools (1h), after the system prompt (1h) and at the end of the history (5m). Log results are summarized at the tool and every result is capped at 2,000 tokens. maxTokens is a realistic ceiling.",
+   "investigator": {
+    "system_prompt": "investigator.md",
+    "volatile_clock_in_system_prompt": false,
+    "cache": {
+     "tools_ttl": "1h",
+     "system_prompt_ttl": "1h",
+     "ttl": "5m"
+    },
+    "max_tokens": 1024,
+    "tool_result_ceiling_tokens": 2000,
+    "shape_log_results": true,
+    "sorted_tools": true
+   },
+   "triage": {
+    "route": "bedrock",
+    "max_tokens": 256
+   },
+   "howto": {
+    "route": "investigator"
+   }
+  },
+  "v3-routed": {
+   "version": "2026.12.2",
+   "label": "v3 routed (right model, right place)",
+   "description": "v2 plus routing, each step to the provider that passed the gate for it: triage on a Baseten decision model (a purpose-built classifier on the System One API, called directly, falling back to the gateway alias m13-triage-small, which a native rule sends to gpt-oss-120b on Baseten with Claude Haiku on Bedrock behind it); how-to answers through the gateway alias m13-howto-small (Baseten, Haiku fallback); billing investigations on the frontier model through Bedrock global cross-Region inference (about 9% below the US profile, for workloads without a data residency requirement).",
+   "investigator": {
+    "system_prompt": "investigator.md",
+    "volatile_clock_in_system_prompt": false,
+    "cache": {
+     "tools_ttl": "1h",
+     "system_prompt_ttl": "1h",
+     "ttl": "5m"
+    },
+    "max_tokens": 1024,
+    "tool_result_ceiling_tokens": 2000,
+    "shape_log_results": true,
+    "sorted_tools": true,
+    "inference_scope": "global"
+   },
+   "triage": {
+    "route": "decision",
+    "alias": "m13-triage-small",
+    "max_tokens": 256
+   },
+   "howto": {
+    "route": "gateway",
+    "alias": "m13-howto-small",
+    "max_tokens": 600
+   }
+  },
+  "v2-regressed": {
+   "version": "2026.11.2-r2",
+   "label": "v2 with a tool regression",
+   "description": "v2 after a bad release, introduced on purpose to show the TaskBudget circuit breaker: get_payment_records moved to a ledger endpoint that also returns the account's full charge history (about 35,000 tokens), and the same config change dropped the 2,000-token result ceiling. Every later model call re-reads that history. Never routed real traffic.",
+   "investigator": {
+    "system_prompt": "investigator.md",
+    "volatile_clock_in_system_prompt": false,
+    "cache": {
+     "tools_ttl": "1h",
+     "system_prompt_ttl": "1h",
+     "ttl": "5m"
+    },
+    "max_tokens": 1024,
+    "tool_result_ceiling_tokens": null,
+    "shape_log_results": true,
+    "sorted_tools": true,
+    "payment_records_source": "ledger"
+   },
+   "triage": {
+    "route": "bedrock",
+    "max_tokens": 256
+   },
+   "howto": {
+    "route": "investigator"
+   }
+  },
+  "v3-tuned": {
+   "version": "2026.12.1",
+   "label": "v3 with the fine-tuned triage model",
+   "description": "v3 with triage on a small model fine-tuned on Modal from synthetic support tickets (Qwen3-4B-Instruct-2507, LoRA, merged) and served by Amazon Bedrock Custom Model Import. Admitted by the same evaluation gate. An optimization for steady volume: the imported model bills per active minute, so it beats the per-token small models only above the break-even volume. Falls back to the v3 gateway alias (Baseten, then Claude Haiku on Bedrock) when the model is unavailable.",
+   "investigator": {
+    "system_prompt": "investigator.md",
+    "volatile_clock_in_system_prompt": false,
+    "cache": {
+     "tools_ttl": "1h",
+     "system_prompt_ttl": "1h",
+     "ttl": "5m"
+    },
+    "max_tokens": 1024,
+    "tool_result_ceiling_tokens": 2000,
+    "shape_log_results": true,
+    "sorted_tools": true,
+    "inference_scope": "global"
+   },
+   "triage": {
+    "route": "tuned",
+    "alias": "m13-triage-small",
+    "price_key": "bedrock-import/m13-triage-qwen3-4b",
+    "max_tokens": 64
+   },
+   "howto": {
+    "route": "gateway",
+    "alias": "m13-howto-small",
+    "max_tokens": 600
+   }
+  }
+ }
+}

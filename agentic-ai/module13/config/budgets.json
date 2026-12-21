@@ -1,0 +1,29 @@
+{
+  "_comment": "TaskBudget limits per task class (Module 13 guide, Listing 6). Set them a comfortable margin above the 99th percentile of resolved tasks for the class; `python -m module13 budgets suggest` recomputes them from recorded tasks (p99 x 1.5). billing_dispute turns and input tokens come from 84 resolved live tasks on v1 and v2 (suggested 8 turns and 32,337 tokens, rounded up to 40,000); its output and time limits, and the other classes, stay generous until v3 on Baseten has been measured.",
+  "limits": {
+    "billing_dispute": {
+      "max_turns": 8,
+      "max_input_tokens": 40000,
+      "max_output_tokens": 4000,
+      "max_seconds": 90
+    },
+    "how_to": {
+      "max_turns": 5,
+      "max_input_tokens": 80000,
+      "max_output_tokens": 4000,
+      "max_seconds": 60
+    },
+    "account_question": {
+      "max_turns": 6,
+      "max_input_tokens": 100000,
+      "max_output_tokens": 4000,
+      "max_seconds": 60
+    },
+    "unknown": {
+      "max_turns": 8,
+      "max_input_tokens": 150000,
+      "max_output_tokens": 6000,
+      "max_seconds": 120
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "as_of": "2026-11-25",
+ "unit": "USD per 1M tokens",
+ "scope": "Amazon Bedrock Standard tier through US cross-Region inference profiles (us.*), short context. Bedrock values read from the AWS Price List API, service code AmazonBedrockFoundationModels, on 2026-10-23. Baseten entries are Model API list prices; confirm them with GET https://inference.baseten.co/v1/models before quoting, and replace an assumed entry with the measured one.",
+ "fields": {
+  "input": "uncached input tokens",
+  "output": "output tokens, including reasoning tokens",
+  "cache_write": "prompt-cache write tokens at the model's standard cache lifetime (cache_write_ttl_minutes)",
+  "cache_write_1h": "Claude one-hour cache write tokens",
+  "cache_read": "prompt-cache read tokens"
+ },
+ "models": {
+  "us.anthropic.claude-sonnet-5-5": {
+   "provider": "bedrock",
+   "input": 2.2,
+   "output": 11.0,
+   "cache_write": 2.75,
+   "cache_write_ttl_minutes": 5,
+   "cache_write_1h": 4.4,
+   "cache_read": 0.11,
+   "source": "AWS Price List API, service code AmazonBedrockFoundationModels, read 2026-10-23"
+  },
+  "global.anthropic.claude-sonnet-5-5": {
+   "provider": "bedrock",
+   "input": 2.0,
+   "output": 10.0,
+   "cache_write": 2.5,
+   "cache_write_ttl_minutes": 5,
+   "cache_write_1h": 4.0,
+   "cache_read": 0.1,
+   "source": "AWS Price List API, service code AmazonBedrockFoundationModels, usage types USE1_*_global_standard, read 2026-12-07"
+  },
+  "us.anthropic.claude-haiku-5-5": {
+   "provider": "bedrock",
+   "input": 0.11,
+   "output": 0.55,
+   "cache_write": 0.1375,
+   "cache_write_ttl_minutes": 5,
+   "cache_write_1h": 0.22,
+   "cache_read": 0.011,
+   "source": "AWS Price List API, service code AmazonBedrockFoundationModels, read 2026-10-23"
+  },
+  "openai/gpt-oss-120b": {
+   "provider": "baseten",
+   "input": 0.1,
+   "output": 0.5,
+   "cache_read": 0.1,
+   "source": "GET https://inference.baseten.co/v1/models pricing (prompt, completion, input_cache_read per token), read 2026-12-07"
+  },
+  "zai-org/GLM-5.3-Flash": {
+   "provider": "baseten",
+   "input": 0.3,
+   "output": 1.2,
+   "cache_read": 0.3,
+   "assumed": true,
+   "assumed_from": "placeholder until the Baseten /v1/models entry is read; not used unless baseten.model names it",
+   "source": "https://docs.baseten.co/inference/model-apis/overview"
+  },
+  "bedrock-import/m13-triage-qwen3-4b": {
+   "provider": "bedrock-import",
+   "billing": "per_cmu_minute",
+   "usd_per_cmu_minute": 0.0785,
+   "cmu_per_copy": 1,
+   "reference_requests_per_second": 50,
+   "storage_usd_per_cmu_month": 1.95,
+   "input": 0.0,
+   "output": 0.0,
+   "source": "Amazon Bedrock pricing, Custom Model Import (us-east-1, CMU v1.0: 2 CMU = $0.1570 a minute); 1 CMU per copy from GetImportedModel. Billed by active 5-minute window, not by token: a call is priced at the reference volume of a steady 50 requests a second (one copy measured 80 a second at 32 concurrent, 2026-12-07). Below the break-even volume the per-token small models are cheaper."
+  },
+  "decision-models/baseten-elephant-9b-latest": {
+   "provider": "baseten",
+   "input": 0.035,
+   "output": 0.0,
+   "source": "baseten model-api list (Model API pricing: cost_per_million_input_tokens 0.035, output 0.00; one output token per question), read 2026-12-08"
+  }
+ },
+ "gateway": {
+  "invocation": 5e-06,
+  "unit": "USD per invocation",
+  "source": "AWS Price List API, AgentCore, Gateway API invocations (read 2026-10-23 for us-west-2); check the us-east-1 usage type before quoting"
+ },
+ "runtime": {
+  "vcpu_hour": 0.0895,
+  "gb_hour": 0.00945,
+  "unit": "USD per vCPU-hour and per GB-hour of active session time",
+  "source": "Amazon Bedrock AgentCore pricing page, consumption-based Runtime; not part of the per-task token cost, shown separately",
+  "assumed": true
+ }
+}
