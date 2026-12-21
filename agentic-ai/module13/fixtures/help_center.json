@@ -1,0 +1,29 @@
+{
+  "_comment": "Fictional Lumen Cloud help center. Each article lists the facts a correct answer must contain (`required_facts`, matched case-insensitively).",
+  "articles": [
+    {"id": "KB-1042", "title": "Rotate an API key", "keywords": ["api key", "rotate", "token", "credential"],
+     "body": "Open Settings > Developer > API keys. Choose Create key, copy the new key, and update your integrations. Then choose Revoke on the old key. Revoked keys stop working within 60 seconds. Keys never expire on their own.",
+     "required_facts": ["Settings > Developer > API keys", "Revoke", "60 seconds"]},
+    {"id": "KB-1107", "title": "Set up single sign-on with SAML", "keywords": ["sso", "single sign-on", "saml", "okta", "identity provider"],
+     "body": "Single sign-on is available on the Business and Enterprise plans. Open Settings > Security > Single sign-on, choose SAML 2.0, and upload your identity provider's metadata XML. Test the connection with one user before you choose Enforce for everyone.",
+     "required_facts": ["Settings > Security > Single sign-on", "metadata XML", "Enforce"]},
+    {"id": "KB-1150", "title": "Invite users and assign roles", "keywords": ["invite", "user", "teammate", "role", "seat", "member"],
+     "body": "Open Settings > Members and choose Invite. Enter one email address per line and pick a role: Viewer, Editor or Admin. Each accepted invitation uses one seat; pending invitations do not.",
+     "required_facts": ["Settings > Members", "Invite", "one seat"]},
+    {"id": "KB-1203", "title": "Export usage data to CSV", "keywords": ["export", "csv", "usage", "download", "report"],
+     "body": "Open Reports > Usage, pick a date range of up to 92 days, and choose Export CSV. The file arrives by email within 15 minutes and the download link works for 7 days.",
+     "required_facts": ["Reports > Usage", "Export CSV", "92 days"]},
+    {"id": "KB-1288", "title": "Connect the Slack integration", "keywords": ["slack", "integration", "notification", "channel"],
+     "body": "Open Settings > Integrations > Slack and choose Connect. Approve the Lumen Cloud app in Slack, then pick the channel that should receive alerts. Only workspace Admins can connect integrations.",
+     "required_facts": ["Settings > Integrations > Slack", "Connect", "Admins"]},
+    {"id": "KB-1311", "title": "Change the billing contact", "keywords": ["billing email", "billing contact", "invoice email", "receipts"],
+     "body": "Open Settings > Billing and choose Edit next to Billing contact. Invoices and receipts go to the new address from the next billing cycle.",
+     "required_facts": ["Settings > Billing", "Billing contact", "next billing cycle"]},
+    {"id": "KB-1364", "title": "Enable two-factor authentication", "keywords": ["2fa", "two-factor", "mfa", "authenticator"],
+     "body": "Open Profile > Security and choose Enable two-factor authentication. Scan the QR code with an authenticator app and enter the six-digit code. Save the ten recovery codes somewhere safe.",
+     "required_facts": ["Profile > Security", "authenticator app", "recovery codes"]},
+    {"id": "KB-1420", "title": "Set a data retention period", "keywords": ["retention", "delete data", "data retention", "purge"],
+     "body": "Open Settings > Data > Retention and pick 30, 90 or 365 days. Data older than the period is deleted every night at 02:00 UTC and cannot be recovered.",
+     "required_facts": ["Settings > Data > Retention", "02:00 UTC", "cannot be recovered"]}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "gpu": "L4",
+  "train_examples": 980,
+  "validation_examples": 108,
+  "golden_examples": 40,
+  "epochs": 2.0,
+  "base_golden": {
+    "n": 40,
+    "class_accuracy": 0.975,
+    "class_and_priority_accuracy": 0.975,
+    "seconds": 6.4,
+    "misses": [
+      {
+        "message": "Why is my invoice $480 when my plan is $240?",
+        "want": "billing_dispute",
+        "got": "account_question"
+      }
+    ]
+  },
+  "train_seconds": 698.1,
+  "train_loss": 0.0337,
+  "golden": {
+    "n": 40,
+    "class_accuracy": 1.0,
+    "class_and_priority_accuracy": 1.0,
+    "seconds": 5.7,
+    "misses": []
+  },
+  "validation": {
+    "n": 108,
+    "class_accuracy": 1.0,
+    "class_and_priority_accuracy": 0.9815,
+    "seconds": 16.4,
+    "misses": []
+  },
+  "s3_prefix": "s3://<models-bucket>/models/triage-qwen3-4b/v1/",
+  "wall_seconds": 874.0,
+  "estimated_gpu_usd": 0.194,
+  "_comment": "Report written by module13/finetune/train_modal.py for the v1 run on 2026-12-07 (Modal, one L4). The offline demo shows it; live mode reads the same file from the models bucket."
+}

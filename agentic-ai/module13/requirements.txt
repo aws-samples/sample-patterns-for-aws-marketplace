@@ -1,0 +1,9 @@
+# Module 13 runtime, demo driver, operator CLI and tests (Python 3.13).
+boto3==1.44.19  # AI cost budgets (PublicOnDemandCost, USAGE_TYPE_GROUP filters) need 1.44.19 or later
+botocore>=1.44.19  # gateway rules need 1.43.118+, AI cost budgets 1.44.19+
+opentelemetry-api==1.45.2
+opentelemetry-sdk==1.45.2
+aws-opentelemetry-distro==0.24.0
+rich==14.2.0
+strands-agents==1.67.0
+pytest==9.1.1

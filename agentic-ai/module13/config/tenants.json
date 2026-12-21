@@ -1,0 +1,11 @@
+{
+  "_comment": "Synthetic tenants of the fictional Lumen Cloud support desk. Names are invented. Tier is the only tenant attribute that becomes a metric dimension; the tenant ID is a property (Module 13 guide, Listing 1).",
+  "tenants": {
+    "northwind-health": {"tier": "enterprise", "customers": 6, "daily_tasks": 18},
+    "bluefin-logistics": {"tier": "enterprise", "customers": 5, "daily_tasks": 14},
+    "copperleaf-studio": {"tier": "self-serve", "customers": 4, "daily_tasks": 10},
+    "juniper-retail": {"tier": "self-serve", "customers": 4, "daily_tasks": 10},
+    "orbit-labs": {"tier": "self-serve", "customers": 3, "daily_tasks": 8}
+  },
+  "task_mix": {"billing_dispute": 0.40, "how_to": 0.45, "account_question": 0.15}
+}

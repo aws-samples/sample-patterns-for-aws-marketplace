@@ -1,0 +1,16 @@
+{"id": "hg-001", "question": "How do I rotate an API key?", "article": "KB-1042"}
+{"id": "hg-002", "question": "Our token leaked, how do we revoke it?", "article": "KB-1042"}
+{"id": "hg-003", "question": "How do we set up SAML single sign-on?", "article": "KB-1107"}
+{"id": "hg-004", "question": "Can we force everyone to log in through Okta?", "article": "KB-1107"}
+{"id": "hg-005", "question": "How do I invite a teammate?", "article": "KB-1150"}
+{"id": "hg-006", "question": "Does a pending invitation use a seat?", "article": "KB-1150"}
+{"id": "hg-007", "question": "How do I export usage as CSV?", "article": "KB-1203"}
+{"id": "hg-008", "question": "How far back can a usage export go?", "article": "KB-1203"}
+{"id": "hg-009", "question": "How do I connect Slack?", "article": "KB-1288"}
+{"id": "hg-010", "question": "Who can connect the Slack integration?", "article": "KB-1288"}
+{"id": "hg-011", "question": "How do I change where invoices are emailed?", "article": "KB-1311"}
+{"id": "hg-012", "question": "When does a new billing contact start getting receipts?", "article": "KB-1311"}
+{"id": "hg-013", "question": "How do I enable two-factor authentication?", "article": "KB-1364"}
+{"id": "hg-014", "question": "What are recovery codes for 2FA?", "article": "KB-1364"}
+{"id": "hg-015", "question": "How do I set how long data is kept?", "article": "KB-1420"}
+{"id": "hg-016", "question": "When does old data get deleted?", "article": "KB-1420"}

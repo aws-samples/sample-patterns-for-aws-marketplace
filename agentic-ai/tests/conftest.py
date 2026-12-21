@@ -5,7 +5,7 @@ tests/conftest.py
 ==================
 Shared pytest fixtures for the tests/ suite.
 
-Three autouse fixtures apply here:
+Four autouse fixtures apply here:
 
 - isolate_module10_export: for test_module10_* modules only, stops tests
   from loading real account settings or exporting telemetry to a configured
@@ -14,6 +14,10 @@ Three autouse fixtures apply here:
   environment variable and makes the module11.aws client factory (and
   boto3.client / boto3.Session.client) raise, so offline tests can never
   reach AWS. Live tests (test_module11_live_*) opt out with M11_LIVE_TESTS=1.
+- isolate_module13: for test_module13* modules only, clears every M13_*
+  variable, points AWS credentials at dummy values, sends routing state to a
+  temporary directory and empties the stand-in prompt cache, so offline
+  Module 13 tests never reach an account or share state.
 - mock_memory_env: for every test, enforces AGENT_MOCK_MEMORY=true and
   clears the Module 7 _get_stores() lru_cache before and after the test so
   memory store state does not leak between tests.
@@ -89,3 +93,27 @@ def mock_memory_env(monkeypatch):
         _get_stores.cache_clear()
     except ImportError:
         pass
+
+
+@pytest.fixture(autouse=True)
+def isolate_module13(monkeypatch, request, tmp_path):
+    """Module 13 offline tests use dummy credentials, a temporary routing store and a cold stand-in cache."""
+    if not request.module.__name__.split(".")[-1].startswith("test_module13"):
+        yield
+        return
+    for key in [k for k in os.environ if k.startswith("M13_")]:
+        monkeypatch.delenv(key, raising=False)
+    for key in ("AWS_PROFILE", "AWS_DEFAULT_PROFILE"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "testing")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "testing")
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
+    monkeypatch.setenv("AWS_CONFIG_FILE", str(tmp_path / "aws-config"))
+    monkeypatch.setenv("AWS_SHARED_CREDENTIALS_FILE", str(tmp_path / "aws-credentials"))
+    from module13 import stack as module13_stack
+    from module13.support import mock_model
+
+    monkeypatch.setattr(module13_stack, "LOCAL_DIR", tmp_path / "module13-local")
+    mock_model.CACHE.clear()
+    yield
+    mock_model.CACHE.clear()

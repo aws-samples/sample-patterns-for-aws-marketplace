@@ -1,0 +1,40 @@
+{"id": "tg-001", "message": "My card was charged twice for October, please refund one.", "task_class": "billing_dispute"}
+{"id": "tg-002", "message": "I see two identical payments to Lumen Cloud this month.", "task_class": "billing_dispute"}
+{"id": "tg-003", "message": "Why is my invoice $480 when my plan is $240?", "task_class": "billing_dispute"}
+{"id": "tg-004", "message": "You billed me after I cancelled. I want my money back.", "task_class": "billing_dispute"}
+{"id": "tg-005", "message": "There's a charge from you I don't recognize, what is it?", "task_class": "billing_dispute"}
+{"id": "tg-006", "message": "Refund request: we were charged for 12 seats but only have 9.", "task_class": "billing_dispute"}
+{"id": "tg-007", "message": "Our finance team flagged a duplicate payment on invoice INV-2210.", "task_class": "billing_dispute"}
+{"id": "tg-008", "message": "The renewal charged the old price, not the discounted one we agreed.", "task_class": "billing_dispute"}
+{"id": "tg-009", "message": "Charged twice AND our account got locked, production is down!", "task_class": "billing_dispute"}
+{"id": "tg-010", "message": "I was charged a late fee but I paid on time. Dispute please.", "task_class": "billing_dispute"}
+{"id": "tg-011", "message": "Can you reverse yesterday's payment? It went through by mistake.", "task_class": "billing_dispute"}
+{"id": "tg-012", "message": "How do I set up SSO with Okta?", "task_class": "how_to"}
+{"id": "tg-013", "message": "Where do I rotate API keys?", "task_class": "how_to"}
+{"id": "tg-014", "message": "How can I export usage to CSV?", "task_class": "how_to"}
+{"id": "tg-015", "message": "What's the way to invite a teammate as a viewer?", "task_class": "how_to"}
+{"id": "tg-016", "message": "How do I connect Slack notifications?", "task_class": "how_to"}
+{"id": "tg-017", "message": "Steps to enable two-factor auth on my profile?", "task_class": "how_to"}
+{"id": "tg-018", "message": "How do I change how long you keep our data?", "task_class": "how_to"}
+{"id": "tg-019", "message": "Is there a way to download a usage report for last quarter?", "task_class": "how_to"}
+{"id": "tg-020", "message": "How do I make SAML mandatory for everyone in the workspace?", "task_class": "how_to"}
+{"id": "tg-021", "message": "Can I revoke an old token without downtime?", "task_class": "how_to"}
+{"id": "tg-022", "message": "How do I give a colleague admin rights?", "task_class": "how_to"}
+{"id": "tg-023", "message": "Where are the integration settings for Slack channels?", "task_class": "how_to"}
+{"id": "tg-024", "message": "I lost my phone, how do recovery codes work for 2FA?", "task_class": "how_to"}
+{"id": "tg-025", "message": "Which plan are we on right now?", "task_class": "account_question"}
+{"id": "tg-026", "message": "When does our subscription renew?", "task_class": "account_question"}
+{"id": "tg-027", "message": "How many seats do we have?", "task_class": "account_question"}
+{"id": "tg-028", "message": "What was the total of my last invoice?", "task_class": "account_question"}
+{"id": "tg-029", "message": "Who is set as our billing contact?", "task_class": "account_question"}
+{"id": "tg-030", "message": "Can you send me a copy of invoice INV-2207?", "task_class": "account_question"}
+{"id": "tg-031", "message": "What payment method is on file for us?", "task_class": "account_question"}
+{"id": "tg-032", "message": "Is our account in good standing?", "task_class": "account_question"}
+{"id": "tg-033", "message": "How do I change the billing email? Also, I was charged twice last month.", "task_class": "billing_dispute"}
+{"id": "tg-034", "message": "Quick one: how do I add users? And why did my bill double?", "task_class": "billing_dispute"}
+{"id": "tg-035", "message": "What's our renewal date and can you explain the second charge on it, it looks wrong?", "task_class": "billing_dispute"}
+{"id": "tg-036", "message": "Hi! How do I turn on SSO? Thanks a lot for the great product.", "task_class": "how_to"}
+{"id": "tg-037", "message": "URGENT: how do I rotate a leaked API key right now?", "task_class": "how_to"}
+{"id": "tg-038", "message": "Please confirm our plan tier for our procurement team.", "task_class": "account_question"}
+{"id": "tg-039", "message": "Do we still have the annual billing cycle?", "task_class": "account_question"}
+{"id": "tg-040", "message": "The invoice total is fine but I need the PDF for our records.", "task_class": "account_question"}
